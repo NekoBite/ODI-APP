@@ -21,10 +21,10 @@ describe('base components', () => {
   it('renders card content', async () => {
     const { getByText } = await wrap(
       <Card>
-        <Typography>{t('home.intro.title')}</Typography>
+        <Typography>{t('feed.empty.title')}</Typography>
       </Card>,
     );
-    expect(getByText(t('home.intro.title'))).toBeTruthy();
+    expect(getByText(t('feed.empty.title'))).toBeTruthy();
   });
 
   it('renders an empty state with its localized copy', async () => {
