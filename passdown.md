@@ -34,8 +34,8 @@ Work in order. Each is a small branch and pull request. Check a task off here in
 
 - [x] **T1.1** Data model for `articles` (headline, summary, plain_summary, image_url, source_url, topic, published_at).
 - [x] **T1.2** Feed screen: vertical paging cards, pull to refresh, loading and error states.
-- [ ] **T1.3** Card actions: save, share, react. Plain-version toggle.
-- [ ] **T1.4** Topic filter.
+- [x] **T1.3** Card actions: save, share, react. Plain-version toggle.
+- [x] **T1.4** Topic filter.
 - [ ] **T1.5** Simple editor tool or CMS so staff can add and schedule cards.
 - [ ] **T1.6** Push notifications for breaking items.
 

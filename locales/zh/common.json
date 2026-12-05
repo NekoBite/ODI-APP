@@ -29,5 +29,12 @@
   "topic.tech": "科技",
   "topic.culture": "文化",
   "topic.sports": "体育",
-  "topic.money": "财经"
+  "topic.money": "财经",
+  "feed.topic.all": "全部",
+  "card.plain": "平实版本",
+  "card.meme": "梗版本",
+  "card.save": "收藏",
+  "card.saved": "已收藏",
+  "card.react": "点赞",
+  "card.share": "分享"
 }

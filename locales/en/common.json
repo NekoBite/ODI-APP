@@ -29,5 +29,12 @@
   "topic.tech": "Tech",
   "topic.culture": "Culture",
   "topic.sports": "Sports",
-  "topic.money": "Money"
+  "topic.money": "Money",
+  "feed.topic.all": "All",
+  "card.plain": "Plain version",
+  "card.meme": "Meme version",
+  "card.save": "Save",
+  "card.saved": "Saved",
+  "card.react": "React",
+  "card.share": "Share"
 }

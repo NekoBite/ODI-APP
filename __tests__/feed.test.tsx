@@ -1,4 +1,5 @@
 import { act, renderHook, waitFor } from '@testing-library/react-native';
+import { filterByTopic, toggleInSet } from '../lib/feed/filter';
 import { createMockSource } from '../lib/feed/mockArticles';
 import type { ArticleSource } from '../lib/feed/types';
 import { useFeed } from '../lib/feed/useFeed';
@@ -73,5 +74,24 @@ describe('useFeed', () => {
     expect(result.current.status).toBe('ready');
     expect(result.current.articles).toHaveLength(count);
     expect(result.current.refreshing).toBe(false);
+  });
+});
+
+describe('feed helpers', () => {
+  it('filters by topic and returns everything for null', async () => {
+    const articles = await createMockSource(0).fetchArticles('en');
+    expect(filterByTopic(articles, null)).toHaveLength(articles.length);
+    const tech = filterByTopic(articles, 'tech');
+    expect(tech.length).toBeGreaterThan(0);
+    expect(tech.every((a) => a.topic === 'tech')).toBe(true);
+    expect(filterByTopic(articles, 'sports')).toEqual([]);
+  });
+
+  it('toggles set membership without mutating the original', () => {
+    const base: ReadonlySet<string> = new Set(['a']);
+    const added = toggleInSet(base, 'b');
+    expect([...added].sort()).toEqual(['a', 'b']);
+    expect([...base]).toEqual(['a']);
+    expect(toggleInSet(added, 'a').has('a')).toBe(false);
   });
 });
