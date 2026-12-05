@@ -1,0 +1,11 @@
+# Normalize line endings to LF in the repository.
+# GitHub Actions runs on Linux; keeping LF everywhere avoids Prettier check failures on Windows.
+* text=auto eol=lf
+
+# Binary assets must not be modified.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
