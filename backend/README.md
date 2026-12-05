@@ -1,6 +1,8 @@
-# ODI backend skeleton (POC)
+# ODI backend (POC)
 
-Supabase backend skeleton for the ODI POC. Scope for T0.4: a versioned SQL migration, an environment template with no real secrets, and the VPS keep-alive health check required by decision D-005.
+Supabase backend for the ODI POC. Scope: versioned SQL migrations, a keep-alive job that runs **inside Supabase** via `pg_cron`, and an environment template with no real secrets.
+
+**No VPS is required.** Supabase Cron handles keep-alive inside the database. There is no external cron, no server to maintain, and no server-side secret to store.
 
 This is intentionally a thin layer. The app talks to Supabase directly; there is no custom API server yet.
 
@@ -8,49 +10,99 @@ This is intentionally a thin layer. The app talks to Supabase directly; there is
 
 ```
 backend/
-  .env.example                     environment template (placeholders only)
-  README.md                        this file
-  scripts/
-    supabase-keepalive.sh          VPS cron probe (one real DB query)
+  .env.example                          template placeholders only
+  README.md                             this file
   supabase/
     migrations/
-      001_health_checks.sql        health_checks table + RLS policy
+      001_health_checks.sql              health_checks table + RLS
+      002_supabase_cron_keepalive.sql    pg_cron extension, keepalive(), scheduled job
 ```
 
-## Setup
+## How to enable Supabase Cron
 
-1. Create a Supabase project (Free plan is fine for the POC).
-2. Apply `supabase/migrations/001_health_checks.sql` in the Supabase SQL editor, or with the Supabase CLI (`supabase db push`).
-3. Copy `.env.example` to `.env` on the VPS and fill in real values. Never commit the filled-in file.
-4. Set `.env` permissions: `chmod 600 /opt/odi/.env`.
-5. Confirm the probe works by running it once manually with the environment loaded.
+`pg_cron` is a Supabase extension. It must be enabled once in the dashboard:
 
-## Keep-alive cron (VPS)
+1. Open **Supabase Dashboard > Database > Extensions**.
+2. Find **pg_cron** and enable it. (The migration also runs `create extension if not exists pg_cron`, but the SQL editor role may not have permission to create extensions - enabling in the dashboard is the reliable path.)
+3. Confirm it worked:
 
-Every 48 hours at 04:00:
+   ```sql
+   select extname from pg_extension where extname = 'pg_cron';
+   ```
 
-```cron
-0 4 */2 * * . /opt/odi/.env && /opt/odi/backend/scripts/supabase-keepalive.sh >> /var/log/odi-keepalive.log 2>&1
+## How to apply migrations
+
+In the Supabase SQL editor, run the files in order:
+
+1. `supabase/migrations/001_health_checks.sql`
+2. `supabase/migrations/002_supabase_cron_keepalive.sql`
+
+Or with the Supabase CLI against a linked project:
+
+```bash
+supabase link --project-ref <your-project-ref>
+supabase db push
 ```
 
-The script exits non-zero on any non-200 response, so failures are visible in the log and can be wired to an alert later.
+Both migrations are idempotent: `001` uses `create table if not exists` plus `drop policy if exists`; `002` uses `create extension if not exists`, `create or replace function`, and unschedules any existing `odi-supabase-keepalive` job before scheduling it again. Re-running them is safe.
 
-Weekly database backup (same `.env`):
+## How to verify the cron job ran
 
-```cron
-0 5 * * 0 . /opt/odi/.env && pg_dump "$DATABASE_URL" | gzip > /opt/odi/backups/odi-$(date +\%F).sql.gz
+Check the scheduled job:
+
+```sql
+select jobid, jobname, schedule, command
+from cron.job
+where jobname = 'odi-supabase-keepalive';
 ```
 
-Keep at least four weekly backups and test a restore periodically.
+Check recent run history (successes and failures):
+
+```sql
+select jobid, runid, status, return_message, start_time
+from cron.job_run_details
+where jobid = (
+  select jobid from cron.job where jobname = 'odi-supabase-keepalive'
+)
+order by start_time desc
+limit 10;
+```
+
+A `succeeded` status means the job is running. The schedule `0 0 */2 * *` means 00:00 UTC every second day - one run per 48 hours.
+
+## How to check health_checks records
+
+```sql
+select id, checked_at, status, response_time_ms, note
+from public.health_checks
+order by checked_at desc
+limit 10;
+```
+
+Each cron run inserts one row with `status = 'ok'` and `note = 'Supabase Cron keep-alive'`. The row count over time is the keep-alive evidence that prevents a free-tier project from being paused for inactivity.
+
+## Free plan backup limitation
+
+Supabase Free plan does **not** provide user-managed automatic backups or point-in-time recovery. PITR is a paid feature. Do not assume the platform will restore your data for you.
+
+## Manual weekly backup
+
+Use the Supabase CLI to export a logical dump:
+
+```bash
+supabase db dump --linked > odi-$(date +%F).sql
+gzip odi-$(date +%F).sql
+```
+
+Run this weekly, store the archive somewhere outside Supabase, and test a restore periodically. There is no automated backup job in this repository.
 
 ## Security rules
 
-- Never commit `.env`, `SUPABASE_SERVICE_ROLE_KEY`, `DATABASE_URL` with real credentials, or any token.
-- Only the anon key is used by the probe. The anon key is a public identifier; the service role key is a secret and does not appear anywhere in this repository, the app bundle, or CI.
-- The `health_checks` table has RLS enabled. Anonymous callers can only SELECT; no INSERT policy is granted.
-- Logs contain status and latency only, never keys or connection strings.
-- If the project is already paused, click **Resume project** in the Supabase dashboard before resuming cron.
+- Never commit `.env`, a `service_role` key, a real `DATABASE_URL`, or any token. The anon key is a public identifier; the service role key is a secret and must never appear in Git, the app bundle, or CI.
+- No service_role key is used anywhere in the keep-alive flow. The `keepalive()` function is `SECURITY DEFINER` and its `EXECUTE` privilege is revoked from `public`, `anon`, and `authenticated`.
+- `health_checks` has RLS enabled. Anonymous callers can only SELECT; no INSERT policy is granted to them.
+- If the project is already paused, click **Resume project** in the dashboard before checking the cron job.
 
-## Verification
+## Verification in CI
 
 No automated test depends on live Supabase credentials. CI runs lint, typecheck, format, and unit tests only; none of them require secrets.

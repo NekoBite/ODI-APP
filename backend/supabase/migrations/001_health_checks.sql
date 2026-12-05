@@ -1,6 +1,6 @@
 -- ODI POC - Supabase migration 001
--- Creates the minimal table used by the VPS keep-alive job (decision D-005).
--- The table is intentionally tiny: the probe only needs a real database query.
+-- Creates the minimal table used by the Supabase Cron keep-alive job (decision D-005).
+-- Each cron run inserts one row; the table is intentionally tiny.
 -- Safe to re-run: CREATE IF NOT EXISTS + idempotent policy statements.
 
 create table if not exists public.health_checks (
@@ -13,9 +13,9 @@ create table if not exists public.health_checks (
 
 alter table public.health_checks enable row level security;
 
--- The keep-alive script uses only the public anon key (never service_role).
--- Allow anon to SELECT so a probe is a real read against the table.
--- No INSERT policy is granted: writes are intentional, admin-only operations.
+-- Clients may SELECT health_checks to verify keep-alive rows exist.
+-- No INSERT policy is granted: only the SECURITY DEFINER keepalive() function
+-- (defined in migration 002) writes, and no service_role key is used.
 drop policy if exists "allow public read health_checks" on public.health_checks;
 
 create policy "allow public read health_checks"
