@@ -1,0 +1,49 @@
+name: CI
+
+# Run on every pull request and on pushes to the long-lived branches.
+# No secrets are referenced: lint, typecheck, format and unit tests need none.
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - feat/app-scaffold-i18n
+
+# Finish older runs for the same ref so only the newest result is kept.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Lint, typecheck, format & test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: TypeScript strict check
+        run: npm run typecheck
+
+      - name: Prettier check
+        run: npm run format:check
+
+      - name: Unit tests
+        run: npm run test:ci

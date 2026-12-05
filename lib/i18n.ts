@@ -1,19 +1,12 @@
 import { useMemo } from 'react';
 import { getLocales } from 'expo-localization';
-import {
-  dictionaries,
-  fallbackLocale,
-  type Locale,
-  type TranslationKey,
-} from '../locales';
+import { dictionaries, fallbackLocale, type Locale, type TranslationKey } from '../locales';
 
 /**
  * Match device language codes against the supported set declared in locales/.
  * Device order comes from the OS; this function does not invent a priority.
  */
-export function resolveLocale(
-  languageCodes: readonly (string | null | undefined)[],
-): Locale {
+export function resolveLocale(languageCodes: readonly (string | null | undefined)[]): Locale {
   const supported = Object.keys(dictionaries) as Locale[];
 
   for (const code of languageCodes) {
