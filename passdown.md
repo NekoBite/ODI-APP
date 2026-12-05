@@ -26,14 +26,14 @@ Work in order. Each is a small branch and pull request. Check a task off here in
 ### Phase 0: Setup
 
 - [ ] **T0.1** Confirm stack choices with OH. Write the decision in `docs/DECISIONS.md`.
-- [ ] **T0.2** Scaffold the app in `app/` (Expo, TypeScript) so it runs on an iOS simulator and an Android emulator.
+- [x] **T0.2** Scaffold the app in `app/` (Expo, TypeScript) so it runs on an iOS simulator and an Android emulator.
 - [x] **T0.3** Add lint, format, and a CI workflow that runs lint and tests on each PR.
 - [x] **T0.4** Create the backend project and a `.env.example`. Never commit secrets.
 
 ### Phase 1: News feed (MVP part A)
 
-- [ ] **T1.1** Data model for `articles` (headline, summary, plain_summary, image_url, source_url, topic, published_at).
-- [ ] **T1.2** Feed screen: vertical paging cards, pull to refresh, loading and error states.
+- [x] **T1.1** Data model for `articles` (headline, summary, plain_summary, image_url, source_url, topic, published_at).
+- [x] **T1.2** Feed screen: vertical paging cards, pull to refresh, loading and error states.
 - [ ] **T1.3** Card actions: save, share, react. Plain-version toggle.
 - [ ] **T1.4** Topic filter.
 - [ ] **T1.5** Simple editor tool or CMS so staff can add and schedule cards.
