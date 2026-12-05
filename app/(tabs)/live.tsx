@@ -9,10 +9,7 @@ export default function LiveScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
-      <EmptyState
-        title={t('live.empty.title')}
-        description={t('live.empty.body')}
-      />
+      <EmptyState title={t('live.empty.title')} description={t('live.empty.body')} />
     </View>
   );
 }

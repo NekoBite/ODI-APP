@@ -8,9 +8,7 @@ export default function HomeScreen() {
   const { colors } = useTheme();
 
   return (
-    <ScrollView
-      contentContainerStyle={[styles.content, { backgroundColor: colors.background }]}
-    >
+    <ScrollView contentContainerStyle={[styles.content, { backgroundColor: colors.background }]}>
       <View style={styles.header}>
         <Typography variant="title">{t('home.title')}</Typography>
         <Typography variant="body" muted>

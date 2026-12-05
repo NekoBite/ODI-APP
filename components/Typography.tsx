@@ -8,22 +8,13 @@ interface TypographyProps extends TextProps {
   muted?: boolean;
 }
 
-export function Typography({
-  variant = 'body',
-  muted = false,
-  style,
-  ...rest
-}: TypographyProps) {
+export function Typography({ variant = 'body', muted = false, style, ...rest }: TypographyProps) {
   const { colors } = useTheme();
 
   return (
     <Text
       {...rest}
-      style={[
-        styles[variant],
-        { color: muted ? colors.textMuted : colors.text },
-        style,
-      ]}
+      style={[styles[variant], { color: muted ? colors.textMuted : colors.text }, style]}
     />
   );
 }

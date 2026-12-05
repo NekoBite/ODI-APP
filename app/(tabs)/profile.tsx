@@ -3,7 +3,10 @@ import { Button, Card, Typography } from '../../components';
 import { useI18n } from '../../lib/i18n';
 import { useTheme, type ThemeMode } from '../../lib/theme';
 
-const themeModes: { mode: ThemeMode; key: 'profile.theme.system' | 'profile.theme.light' | 'profile.theme.dark' }[] = [
+const themeModes: {
+  mode: ThemeMode;
+  key: 'profile.theme.system' | 'profile.theme.light' | 'profile.theme.dark';
+}[] = [
   { mode: 'system', key: 'profile.theme.system' },
   { mode: 'light', key: 'profile.theme.light' },
   { mode: 'dark', key: 'profile.theme.dark' },
@@ -14,9 +17,7 @@ export default function ProfileScreen() {
   const { colors, mode, setMode } = useTheme();
 
   return (
-    <ScrollView
-      contentContainerStyle={[styles.content, { backgroundColor: colors.background }]}
-    >
+    <ScrollView contentContainerStyle={[styles.content, { backgroundColor: colors.background }]}>
       <Typography variant="title">{t('profile.title')}</Typography>
 
       <Card>

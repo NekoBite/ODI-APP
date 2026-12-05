@@ -29,10 +29,7 @@ describe('base components', () => {
 
   it('renders an empty state with its localized copy', async () => {
     const { getByText } = await wrap(
-      <EmptyState
-        title={t('live.empty.title')}
-        description={t('live.empty.body')}
-      />,
+      <EmptyState title={t('live.empty.title')} description={t('live.empty.body')} />,
     );
     expect(getByText(t('live.empty.title'))).toBeTruthy();
     expect(getByText(t('live.empty.body'))).toBeTruthy();

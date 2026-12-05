@@ -8,11 +8,11 @@ ODI is a native iOS and Android news app for very online young readers: a short-
 
 ## 2. Open questions (assumptions made)
 
-| Question | Assumption used in this spec | Why it matters |
-|---|---|---|
-| Age range | **[ASSUMPTION]** 16 to 24. Under-16 is excluded from payments. | Drives child-safety law (COPPA, GDPR-K), payment rules and spending power. |
-| Country and language | **[ASSUMPTION]** US launch, English. | Drives store fee programs, tax and payout setup. |
-| Tone | **[ASSUMPTION]** Chaotic and meme-heavy in voice, but facts are never altered. | See the editorial style guide (draft, linked in the project). |
+| Question             | Assumption used in this spec                                                   | Why it matters                                                             |
+| -------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| Age range            | **[ASSUMPTION]** 16 to 24. Under-16 is excluded from payments.                 | Drives child-safety law (COPPA, GDPR-K), payment rules and spending power. |
+| Country and language | **[ASSUMPTION]** US launch, English.                                           | Drives store fee programs, tax and payout setup.                           |
+| Tone                 | **[ASSUMPTION]** Chaotic and meme-heavy in voice, but facts are never altered. | See the editorial style guide (draft, linked in the project).              |
 
 ## 3. Recommended revenue model
 
@@ -35,6 +35,7 @@ Why not ads first: ad income per user is small until the audience is large, whil
 ## 4. MVP feature scope
 
 ### A. News feed (build first)
+
 - Vertical scroll of short cards: headline, 1 to 3 lines of meme-voice summary, image or short video, source link.
 - Source transparency on every card: original reporting link and a "plain version" toggle that shows the straight-news wording.
 - Save, share and react. Topic filters (tech, gaming, politics, culture, internet drama).
@@ -42,17 +43,20 @@ Why not ads first: ad income per user is small until the audience is large, whil
 - Backend CMS where editors write and schedule cards.
 
 ### B. Live broadcast
+
 - Viewers watch a live stream with chat. ODI staff host.
 - Gifts: coin store (in-app purchase), gift picker, on-screen gift animation, leaderboard of top supporters.
 - Moderation: chat filters, report button, mod tools, slow mode.
 - Recording saved as replay.
 
 ### C. Accounts and payments
+
 - Sign in with Apple and Google, plus email.
 - Age gate at signup. Block purchases for under 18 accounts without a spending cap **[ASSUMPTION]**.
 - Wallet ledger for coins, with purchase receipts verified server-side.
 
 ### Later
+
 ODI+ subscription, sponsor tooling, guest streamers and payouts, clips, personalization.
 
 ## 5. Suggested technical approach (decision for the engineers)
