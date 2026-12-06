@@ -35,15 +35,23 @@ The following assumptions in `docs/SPEC.md` are **superseded**, not deleted. The
 
 ### D-002 · Content production model
 
-**Decision.** Produce three independently edited content sets. AI may assist research, drafting, translation, formatting, tagging and review support; it does not replace native meme creation. Every item requires human review before publication. Thai content must be finally reviewed by a Thai native speaker `[ASSUMPTION]`.
+**Decision.** Produce three independently edited content sets. AI may assist research, drafting, translation, formatting, tagging and review support; it does not replace native meme creation. Every item requires human review before publication.
+
+Named editorial ownership, confirmed by OH on 2026-12-06:
+
+| Language | Lead editor / reviewer      | Support       |
+| -------- | --------------------------- | ------------- |
+| Chinese  | Oscar                       | —             |
+| Thai     | Heidi (Thai native speaker) | —             |
+| English  | Heidi                       | Oscar assists |
 
 **Impact.**
 
-- CMS must store language and translation status per card, and expose a review state.
+- CMS must store language, author, reviewer and review state per card.
 - AI-generated translations must be labelled separately from native editorial copy.
-- Named editors and reviewers per language are **TBD** (owner question 3).
+- The Thai native-speaker final review requirement in D-002 is now satisfied by the named owner; no `[ASSUMPTION]` remains on that point.
 
-**Status.** Decided; editor assignments TBD. Source: D-002.
+**Status.** Decided, including named owners. Source: D-002; ownership confirmed by OH 2026-12-06.
 
 ### D-003 · Meme version and plain-facts version
 
@@ -138,8 +146,8 @@ These are not decisions. They are recorded here so implementers do not silently 
 | --- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 1   | Is the current milestone the simulated-coin POC or a monetized MVP?       | **Answered by D-006/D-007:** simulated-coin POC. Re-open only if OH changes the milestone.                                                                               |
 | 2   | Is the under-18 purchase block global for the POC?                        | **Answered by D-006:** yes, global rule in POC. Country-specific legal detail `[VERIFY]`.                                                                                |
-| 3   | Who edits and reviews Thai, Chinese and English content?                  | **TBD.** Named owners per language required by D-002.                                                                                                                    |
-| 4   | Build or buy the POC CMS?                                                 | **Answered by D-004:** build a lightweight admin on Supabase tables. Owner/reviewer workflow still TBD.                                                                  |
+| 3   | Who edits and reviews Thai, Chinese and English content?                  | **Answered 2026-12-06:** Chinese = Oscar; Thai = Heidi; English = Heidi lead, Oscar assists. Recorded in D-002.                                                          |
+| 4   | Build or buy the POC CMS?                                                 | **Answered by D-004:** build a lightweight admin on Supabase tables. Named owners are in D-002; per-card workflow fields are an implementation detail of T1.5.           |
 | 5   | Which interactions must persist in the POC?                               | **TBD — owner confirmation requested.** Engineering baseline: save, share, react and plain-version open all need persistence, otherwise T4.1 metrics cannot be measured. |
 | 6   | Is live still deferred until the three-language feed shows traction?      | **Answered by D-007:** yes, deferred to phase two.                                                                                                                       |
 | 7   | Are real IAP, subscriptions and guest-streamer payouts excluded from POC? | **Answered by D-006/D-007:** yes, excluded.                                                                                                                              |

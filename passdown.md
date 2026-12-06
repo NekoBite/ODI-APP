@@ -22,7 +22,7 @@ Three-language news-feed POC with simulated coins. Live interaction and gifts ar
 - Feed first; live and simulated gifts later (D-007).
 - WorkBuddy works on branches and PRs only; OH owns production Supabase operations and final product review (D-008, D-009).
 
-Still open: named editors/reviewers per language, persistence confirmation for interactions, and P0 confirmation for the next two weeks. Do not invent answers; ask OH.
+Named owners are confirmed in D-002: Chinese = Oscar; Thai = Heidi; English = Heidi lead with Oscar assisting. Still open: persistence confirmation for interactions and P0 confirmation for the next two weeks. Do not invent answers; ask OH.
 
 ## Task list
 
