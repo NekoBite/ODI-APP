@@ -2,7 +2,7 @@
 
 **Status:** authoritative. Last updated 2026-12-06. Owner of all product decisions: OH (Heidi).
 
-This file is the single source of truth for scope, market, language, age and stack decisions. It is imported from the Obsidian note `ODI/01-Decisions.md` (D-001 to D-009). `docs/SPEC.md` is a historical planning draft: where it conflicts with this file, **this file wins**.
+This file is the single source of truth for scope, market, language, age, stack and CMS-workflow decisions. D-001 to D-009 are imported from the Obsidian note `ODI/01-Decisions.md`; D-010 to D-014 were added by the T1.5 decision PR following Perplexity's 2026-12-06 review. `docs/SPEC.md` is a historical planning draft: where it conflicts with this file, **this file wins**.
 
 > Rule: an item is not a decision until it appears here. Anything not listed is `TBD` and must not be locked in by an implementer.
 > Markers: `[ASSUMPTION]` = unverified guess; `[VERIFY]` = must be re-checked against official sources before launch.
@@ -139,20 +139,65 @@ Named editorial ownership, confirmed by OH on 2026-12-06:
 
 **Status.** Decided. Source: D-009.
 
+### D-010 · CMS build vs buy
+
+**Decision.** Build a lightweight editorial admin on Supabase tables for the POC. Do not procure a third-party CMS before the three-language content-production hypothesis has been tested.
+
+**Impact.** T1.5 may implement only the minimum fields and workflow required by D-002, D-003, D-011 and D-012. Vendor selection remains open if the POC proves the model.
+
+**Status.** Decided — this makes explicit the CMS choice already implied by D-004. Source: D-004.
+
+### D-011 · Editorial and review roles
+
+**Decision (recorded, pending final OH ratification).** Chinese: Oscar is lead editor and reviewer. Thai: Heidi is lead editor and reviewer, satisfying the native-speaker requirement. English: Heidi is lead editor and reviewer; Oscar assists.
+
+**Proposed approval order.** Author writes the card → language lead reviews → publisher makes it visible. Thai cards require Heidi's review before publication. AI drafts never skip the human-review step.
+
+**Impact.** The CMS must record author and reviewer separately; the reviewer must not be implicitly the author for AI-drafted cards.
+
+**Status.** Recorded 2026-12-06 from Oscar's message. Perplexity requested a separate OH confirmation because no OH-authored source record exists yet.
+
+### D-012 · Content state machine
+
+**Decision (proposed — pending OH confirmation).** Card states are `draft`, `ai_draft`, `human_review`, `approved`, `scheduled`, `published`, `corrected`, `unpublished`. A card may be published only from `approved` or `scheduled`. Corrections create a new state rather than silently overwriting published copy.
+
+**Impact.** T1.5 must expose these states and the transitions between them; no additional state may be invented in code without updating this record.
+
+**Status.** Proposed. Source: T1.5 decision PR following Perplexity's 2026-12-06 review.
+
+### D-013 · Interaction persistence in the POC
+
+**Decision (proposed — pending OH confirmation).** Persist all four interactions needed for traction measurement: `save`, `share`, `react`, and `plain_version_view`. Each event records `article_id`, `language`, event type, timestamp and an anonymous session identifier until T2.1 introduces accounts. No payment or sensitive personal data is stored.
+
+**Impact.** In-memory card actions in PR #6 are a prototype only. T1.5/T1.6 work must not treat them as validated behavior or traction evidence.
+
+**Status.** Proposed. This is the highest-priority unresolved question from Perplexity's 2026-12-06 review.
+
+### D-014 · Cross-language story association
+
+**Decision (proposed — pending OH confirmation).** Each real-world news event has one `story_id`. Thai, Chinese and English cards are independent editorial items, but each references the `story_id` so cross-language coverage can be analysed without forcing identical content.
+
+**Impact.** Languages may publish independently; assembling a "same story in three languages" view is an analysis feature, not a publishing constraint.
+
+**Status.** Proposed. Source: T1.5 decision PR following Perplexity's 2026-12-06 review.
+
 ## Open items — owner decisions still required
 
 These are not decisions. They are recorded here so implementers do not silently pick an answer.
 
-| #   | Question                                                                  | Current state                                                                                                                                                            |
-| --- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1   | Is the current milestone the simulated-coin POC or a monetized MVP?       | **Answered by D-006/D-007:** simulated-coin POC. Re-open only if OH changes the milestone.                                                                               |
-| 2   | Is the under-18 purchase block global for the POC?                        | **Answered by D-006:** yes, global rule in POC. Country-specific legal detail `[VERIFY]`.                                                                                |
-| 3   | Who edits and reviews Thai, Chinese and English content?                  | **Recorded 2026-12-06:** Chinese = Oscar; Thai = Heidi; English = Heidi lead, Oscar assists. Source is Oscar's message; Perplexity requested final OH ratification.      |
-| 4   | Build or buy the POC CMS?                                                 | **Answered by D-004:** build a lightweight admin on Supabase tables; no third-party CMS in POC. Per-card workflow is an implementation detail of T1.5.                   |
-| 5   | Which interactions must persist in the POC?                               | **TBD — owner confirmation requested.** Engineering baseline: save, share, react and plain-version open all need persistence, otherwise T4.1 metrics cannot be measured. |
-| 6   | Is live still deferred until the three-language feed shows traction?      | **Answered by D-007:** yes, deferred to phase two.                                                                                                                       |
-| 7   | Are real IAP, subscriptions and guest-streamer payouts excluded from POC? | **Answered by D-006/D-007:** yes, excluded.                                                                                                                              |
-| 8   | Which board items are P0 in the next two weeks?                           | Proposed in `docs/BOARD-PLAN.md`; needs OH confirmation.                                                                                                                 |
+| #   | Question                                                                  | Current state                                                                                                                                                       |
+| --- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Is the current milestone the simulated-coin POC or a monetized MVP?       | **Answered by D-006/D-007:** simulated-coin POC. Re-open only if OH changes the milestone.                                                                          |
+| 2   | Is the under-18 purchase block global for the POC?                        | **Answered by D-006:** yes, global rule in POC. Country-specific legal detail `[VERIFY]`.                                                                           |
+| 3   | Who edits and reviews Thai, Chinese and English content?                  | **Recorded 2026-12-06:** Chinese = Oscar; Thai = Heidi; English = Heidi lead, Oscar assists. Source is Oscar's message; Perplexity requested final OH ratification. |
+| 4   | Build or buy the POC CMS?                                                 | **Answered by D-004/D-010:** build a lightweight admin on Supabase tables; no third-party CMS in POC.                                                               |
+| 5   | Which interactions must persist in the POC?                               | **Proposed in D-013, pending OH confirmation:** save, share, react and plain-version view. Without persistence there is no traction evidence.                       |
+| 6   | Is live still deferred until the three-language feed shows traction?      | **Answered by D-007:** yes, deferred to phase two.                                                                                                                  |
+| 7   | Are real IAP, subscriptions and guest-streamer payouts excluded from POC? | **Answered by D-006/D-007:** yes, excluded.                                                                                                                         |
+| 8   | Which board items are P0 in the next two weeks?                           | Proposed in `docs/BOARD-PLAN.md`; needs OH confirmation.                                                                                                            |
+| 9   | Is the content state machine in D-012 acceptable?                         | **Proposed, pending OH confirmation.** T1.5 must not implement a different state set before this is ratified.                                                       |
+| 10  | Is cross-language association via `story_id` in D-014 acceptable?         | **Proposed, pending OH confirmation.** Languages publish independently but share a story identifier.                                                                |
+| 11  | Does OH ratify the ownership split in D-011?                              | **Pending.** Recorded from Oscar's message; Perplexity asked for an OH-authored source record.                                                                      |
 
 ## Task ID note
 

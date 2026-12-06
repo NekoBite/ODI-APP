@@ -43,7 +43,7 @@ Checked items are merged on `main`. `TBD` means the date is not set.
 - [x] **T1.2** Feed screen with vertical paging and loading/error states on mock data (PR #6).
 - [x] **T1.3** Save, share, react and plain-version toggle — in-memory only (PR #6).
 - [x] **T1.4** Topic filter (PR #6).
-- [ ] **T1.5** Editorial admin on Supabase tables for three-language cards, AI draft import and human review state. **Next candidate once OH confirms owners.**
+- [ ] **T1.5** Editorial admin on Supabase tables for three-language cards, AI draft import and human review state. Decision baseline in D-010–D-014; implementation starts after OH ratifies the proposed decisions.
 - [ ] **T1.6** Push notifications for breaking items. Backlog; behind the core feed and T2.1.
 
 ### Phase 2 · Accounts and safety
