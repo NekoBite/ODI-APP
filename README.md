@@ -45,7 +45,7 @@ docs/DECISIONS.md               authoritative product and scope decisions
 docs/SPEC.md                    historical planning draft (superseded where conflicting)
 docs/i18n.md                    three-language terminology and content constraints
 docs/HEIDI-SUPABASE-HANDOFF.md  English Supabase operations checklist for OH
-docs/BOARD-PLAN.md              proposed board status / priority / size fields
+docs/BOARD-PLAN.md              applied board status / priority / size fields
 app/                            Expo Router screens
 components/, lib/, locales/      UI, feed logic and translations
 backend/supabase/migrations/    SQL migrations, not applied by WorkBuddy
@@ -53,4 +53,4 @@ backend/supabase/migrations/    SQL migrations, not applied by WorkBuddy
 
 ## Working rules
 
-Work on a branch and open a pull request; do not push to `main`. All OH-facing material is in English. Never commit secrets. Store fee and policy facts are `[VERIFY]` until re-checked against official store pages before any real payment implementation.
+Work on a branch and open a pull request; do not push to `main`. Perplexity reviews pull requests; OH reviews the finished product after the POC is complete. All OH-facing material is in English. Never commit secrets. Store fee and policy facts are `[VERIFY]` until re-checked against official store pages before any real payment implementation.

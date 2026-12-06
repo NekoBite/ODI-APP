@@ -27,6 +27,16 @@ The GitHub project board `NekoBite #3` had 14 open items with empty `Status`, `P
 
 Closed work from PR #2 to #6 is not on the board and is tracked in `passdown.md`.
 
+## Verification method
+
+The board is private, so a public link cannot prove the field values. Reproduce the check with a token that has the `project` scope:
+
+```
+gh api graphql -f query='query { user(login: "NekoBite") { projectV2(number: 3) { id fields(first: 50) { nodes { __typename ... on ProjectV2FieldCommon { id name } ... on ProjectV2SingleSelectField { options { id name } } } } } } }'
+```
+
+Project id: `PVT_kwHOArhLkc4Bus3R`. Status field: `PVTSSF_lAHOArhLkc4Bus3RzhswEvQ`; Priority: `PVTSSF_lAHOArhLkc4Bus3RzhswE-k`; Size: `PVTSSF_lAHOArhLkc4Bus3RzhswE-s`. Item ids for issues #7 and #15–#27 are `PVTI_lAHOArhLkc4Bus3RzhOqQVw` and `PVTI_lAHOArhLkc4Bus3RzhOqQV4` through `PVTI_lAHOArhLkc4Bus3RzhOqQY8`. All 42 field values were written with `updateProjectV2ItemFieldValue` and re-read successfully on 2026-12-06.
+
 ## Proposed P0 set for the next two weeks
 
 1. T0.1 — decision record and stale-doc cleanup (this PR).

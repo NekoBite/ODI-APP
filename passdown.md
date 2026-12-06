@@ -73,7 +73,7 @@ ODI+ subscription, sponsored cards, guest streamers and payouts, analytics selec
 
 ## Ground rules
 
-- Work on a branch, open a pull request and let OH review. Do not push to `main`.
+- Work on a branch and open a pull request. Perplexity reviews PRs; OH reviews the finished product after the POC. Do not push to `main`.
 - Store editorial metadata in Supabase. Never store card/payment details or secrets in the repo.
 - The POC uses simulated coins only. No real IAP, no store account dependency.
 - Sponsored content must be labelled in the UI; disclosure copy is not rewritten in meme voice.
@@ -83,4 +83,4 @@ ODI+ subscription, sponsored cards, guest streamers and payouts, analytics selec
 
 ## Who to ask
 
-OH owns product decisions and Supabase Dashboard operations. Perplexity handles task breakdown, review and risk control. The editorial voice is in the ODI style guide draft.
+OH owns product decisions and Supabase Dashboard operations, and reviews the finished product after the POC. Perplexity handles task breakdown, PR review, coordination and risk control. The editorial voice is in the ODI style guide draft.

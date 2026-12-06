@@ -51,7 +51,7 @@ Named editorial ownership, confirmed by OH on 2026-12-06:
 - AI-generated translations must be labelled separately from native editorial copy.
 - The Thai native-speaker final review requirement in D-002 is now satisfied by the named owner; no `[ASSUMPTION]` remains on that point.
 
-**Status.** Decided, including named owners. Source: D-002; ownership confirmed by OH 2026-12-06.
+**Status.** Recorded 2026-12-06 from Oscar's message to WorkBuddy relaying the ownership split. Perplexity flagged that there is no separate OH-authored record of this split, so final OH confirmation is requested; until then treat the names as recorded but not finally ratified.
 
 ### D-003 · Meme version and plain-facts version
 
@@ -80,6 +80,7 @@ Named editorial ownership, confirmed by OH on 2026-12-06:
 **Impact.**
 
 - One app codebase covers iOS and Android.
+- **CMS build-vs-buy is resolved:** build a lightweight admin on Supabase tables for the POC; do not procure a third-party CMS before the content-production hypothesis is tested.
 - Supabase is the POC starting point, not a permanent lock-in; preserve a migration path to self-hosted Postgres / VPS.
 - Live, payments and analytics sit behind interfaces to avoid vendor lock-in.
 
@@ -124,9 +125,9 @@ Named editorial ownership, confirmed by OH on 2026-12-06:
 
 ### D-008 · Team permissions
 
-**Decision.** WorkBuddy may create branches, commits and pull requests, including POC features, but must not push directly to `main`. Perplexity handles task breakdown, review, coordination and risk control. OH performs the final product review. This is currently an Oscar-led solo project using existing AI tools.
+**Decision.** WorkBuddy may create branches, commits and pull requests, including POC features, but must not push directly to `main`. Perplexity handles task breakdown, PR review, coordination and risk control. OH reviews the finished product after the POC is complete, not each individual PR. This is currently an Oscar-led solo project using existing AI tools.
 
-**Impact.** All repo changes land through reviewed PRs.
+**Impact.** All repo changes land through PRs reviewed by Perplexity. OH is not a per-PR reviewer.
 
 **Status.** Decided. Source: D-008.
 
@@ -146,8 +147,8 @@ These are not decisions. They are recorded here so implementers do not silently 
 | --- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 1   | Is the current milestone the simulated-coin POC or a monetized MVP?       | **Answered by D-006/D-007:** simulated-coin POC. Re-open only if OH changes the milestone.                                                                               |
 | 2   | Is the under-18 purchase block global for the POC?                        | **Answered by D-006:** yes, global rule in POC. Country-specific legal detail `[VERIFY]`.                                                                                |
-| 3   | Who edits and reviews Thai, Chinese and English content?                  | **Answered 2026-12-06:** Chinese = Oscar; Thai = Heidi; English = Heidi lead, Oscar assists. Recorded in D-002.                                                          |
-| 4   | Build or buy the POC CMS?                                                 | **Answered by D-004:** build a lightweight admin on Supabase tables. Named owners are in D-002; per-card workflow fields are an implementation detail of T1.5.           |
+| 3   | Who edits and reviews Thai, Chinese and English content?                  | **Recorded 2026-12-06:** Chinese = Oscar; Thai = Heidi; English = Heidi lead, Oscar assists. Source is Oscar's message; Perplexity requested final OH ratification.      |
+| 4   | Build or buy the POC CMS?                                                 | **Answered by D-004:** build a lightweight admin on Supabase tables; no third-party CMS in POC. Per-card workflow is an implementation detail of T1.5.                   |
 | 5   | Which interactions must persist in the POC?                               | **TBD — owner confirmation requested.** Engineering baseline: save, share, react and plain-version open all need persistence, otherwise T4.1 metrics cannot be measured. |
 | 6   | Is live still deferred until the three-language feed shows traction?      | **Answered by D-007:** yes, deferred to phase two.                                                                                                                       |
 | 7   | Are real IAP, subscriptions and guest-streamer payouts excluded from POC? | **Answered by D-006/D-007:** yes, excluded.                                                                                                                              |
