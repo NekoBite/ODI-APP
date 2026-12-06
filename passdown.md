@@ -1,76 +1,86 @@
 # Passdown for Oscar
 
-Hi Oscar. This file gets you from zero to working. The repo is empty apart from docs, so you are starting the app from scratch.
+This file tracks what is merged and what is next. The repository is no longer empty: the app scaffold, CI, backend skeleton and a feed prototype are already merged.
 
-## Read first (10 minutes)
+## Read first
 
-1. [README.md](README.md) for the pitch.
-2. [docs/SPEC.md](docs/SPEC.md) for the product, revenue model and MVP scope.
+1. [docs/DECISIONS.md](docs/DECISIONS.md) — authoritative decisions. If `docs/SPEC.md` disagrees with it, the decision record wins.
+2. [README.md](README.md) — current milestone and repo layout.
+3. [docs/BOARD-PLAN.md](docs/BOARD-PLAN.md) — proposed status, priority and size for the open board items.
 
-## What we are building
+## Current milestone
 
-A native iOS and Android news app for a very online, meme-speaking young audience. It has a scrolling news feed and live news broadcasts where viewers send paid gifts. The money comes mostly from live gifts and a subscription, so the live and payments pieces matter more than they look.
+Three-language news-feed POC with simulated coins. Live interaction and gifts are phase two. Real IAP, subscriptions and guest payouts are excluded from the POC.
 
-## Decisions that are still open
+## Decisions already made
 
-Ask OH before you lock these in. Everything below is currently an assumption.
+- Market and languages: Thai + Chinese + English, global, three independent editorial tracks (D-001, D-002).
+- Every card has a meme version and a plain-facts version (D-003).
+- Stack: Expo + TypeScript, Supabase, lightweight admin on Supabase tables, no real payment integration (D-004).
+- Supabase keep-alive uses internal Cron, no VPS (D-005).
+- Under-18 has no purchase entry; no real payments in POC (D-006).
+- Feed first; live and simulated gifts later (D-007).
+- WorkBuddy works on branches and PRs only; OH owns production Supabase operations and final product review (D-008, D-009).
 
-- Age range (assumed 16 to 24), country and language (assumed US, English), and tone.
-- Framework (recommended React Native with Expo), live-video vendor (LiveKit, Agora or Mux), backend (Supabase).
-- Store fee numbers in the spec are marked **[VERIFY]** and need a check against Apple and Google's current official pages.
+Named owners are confirmed in D-002: Chinese = Oscar; Thai = Heidi; English = Heidi lead with Oscar assisting. Still open: persistence confirmation for interactions and P0 confirmation for the next two weeks. Do not invent answers; ask OH.
 
 ## Task list
 
-Work in order. Each is a small branch and pull request. Check a task off here in your PR.
+Checked items are merged on `main`. `TBD` means the date is not set.
 
-### Phase 0: Setup
+### Phase 0 · Setup
 
-- [ ] **T0.1** Confirm stack choices with OH. Write the decision in `docs/DECISIONS.md`.
-- [x] **T0.2** Scaffold the app in `app/` (Expo, TypeScript) so it runs on an iOS simulator and an Android emulator.
-- [x] **T0.3** Add lint, format, and a CI workflow that runs lint and tests on each PR.
-- [x] **T0.4** Create the backend project and a `.env.example`. Never commit secrets.
+- [x] **T0.1** Write and unify `docs/DECISIONS.md`; update stale docs (this PR).
+- [x] **T0.2** Expo + TypeScript scaffold, three-locale foundation (PR #2).
+- [x] **T0.3** Lint, format, strict TypeScript and PR CI (PR #3).
+- [x] **T0.4** Supabase backend skeleton and `.env.example` (PR #4).
+- [x] **T0.5** Three-language terminology guide, `docs/i18n.md` (PR #2). Thai copy still needs native-speaker review.
+- [x] **T0.6** Supabase Cron keep-alive migration and English runbook (PR #5). Code merged; OH still needs to execute the migration and verify the first Cron run.
 
-### Phase 1: News feed (MVP part A)
+### Phase 1 · News feed — current focus
 
-- [x] **T1.1** Data model for `articles` (headline, summary, plain_summary, image_url, source_url, topic, published_at).
-- [x] **T1.2** Feed screen: vertical paging cards, pull to refresh, loading and error states.
-- [x] **T1.3** Card actions: save, share, react. Plain-version toggle.
-- [x] **T1.4** Topic filter.
-- [ ] **T1.5** Simple editor tool or CMS so staff can add and schedule cards.
-- [ ] **T1.6** Push notifications for breaking items.
+- [x] **T1.1** `articles` data model, migration `003_articles.sql` (PR #6). Migration exists in repo; not applied to the live project.
+- [x] **T1.2** Feed screen with vertical paging and loading/error states on mock data (PR #6).
+- [x] **T1.3** Save, share, react and plain-version toggle — in-memory only (PR #6).
+- [x] **T1.4** Topic filter (PR #6).
+- [ ] **T1.5** Editorial admin on Supabase tables for three-language cards, AI draft import and human review state. **Next candidate once OH confirms owners.**
+- [ ] **T1.6** Push notifications for breaking items. Backlog; behind the core feed and T2.1.
 
-### Phase 2: Accounts
+### Phase 2 · Accounts and safety
 
-- [ ] **T2.1** Sign in with Apple, Google and email.
-- [ ] **T2.2** Age gate at signup. Store only what is needed.
+- [ ] **T2.1** Email / Google sign-in; Apple interface reserved. **P1** — developer-account dependency for Apple.
+- [ ] **T2.2** Birth-year age gate; under-18 sees no purchase entry. **P0** — rule is decided in D-006.
+- [ ] **T2.3** Reporting and basic moderation state. Internal ID; not on the GitHub board.
 
-### Phase 3: Live broadcast (MVP part B)
+### Phase 3 · Live interaction — later
 
-- [ ] **T3.1** Spike: pick the live-video vendor, with a one-page comparison of price and latency.
-- [ ] **T3.2** Host a stream and watch it in the app.
-- [ ] **T3.3** Realtime chat with slow mode, report button and banned-word filter.
-- [ ] **T3.4** Replay of finished streams.
+- [ ] **T3.1** Live-video vendor spike (LiveKit / Agora / Mux). **P2**, one-page price and latency comparison.
+- [ ] **T3.2** Pre-recorded stream and Live Room. **P2**; blocked on T3.1.
+- [ ] **T3.3** Realtime chat with slow mode, banned-word filter and reporting. **P2**; blocked on T3.2 and language rules.
+- [ ] **T3.4** Replay of finished streams. **P2**; blocked on T3.2.
 
-### Phase 4: Gifts and payments
+### Phase 4 · Payments and store rules — later / P2, not recommended next
 
-- [ ] **T4.1** Coin wallet ledger in the backend. Keep it separate from Apple and Google so we can change providers.
-- [ ] **T4.2** Coin packs sold by in-app purchase (RevenueCat), with server-side receipt checks.
-- [ ] **T4.3** Gift picker and on-screen animations during a stream, spending coins from the wallet.
-- [ ] **T4.4** Spending caps for minors and a purchase history screen.
-- [ ] **T4.5** Verify current Apple and Google fee and policy rules and update `docs/SPEC.md`.
+- [ ] **T4.1** Provider-independent coin wallet ledger. **P2** — excluded from POC.
+- [ ] **T4.2** Coin packs through IAP with server-side receipt checks. **P2** — requires store accounts; excluded from POC.
+- [ ] **T4.3** Gift picker, animations and coin spending. **P2** — requires T3.2 and T4.1.
+- [ ] **T4.4** Minor spending caps and purchase history. **P2** — requires T2.2 and T4.1.
+- [ ] **T4.5** Re-verify current Apple/Google fees, external-link rules, age policies and review rules. **P2** — do before any real payment work; facts are `[VERIFY]`.
 
 ### Later
 
-ODI+ subscription, sponsored cards, guest streamers and payouts, analytics.
+ODI+ subscription, sponsored cards, guest streamers and payouts, analytics selection.
 
 ## Ground rules
 
-- Work on a branch, open a pull request, and let OH review. Do not push to `main`.
-- Do not store card data ourselves. All payments go through the stores.
-- Sponsored content must be labeled in the UI.
+- Work on a branch and open a pull request. Perplexity reviews PRs; OH reviews the finished product after the POC. Do not push to `main`.
+- Store editorial metadata in Supabase. Never store card/payment details or secrets in the repo.
+- The POC uses simulated coins only. No real IAP, no store account dependency.
+- Sponsored content must be labelled in the UI; disclosure copy is not rewritten in meme voice.
 - Moderation and age handling are launch requirements, not extras.
-- Mark any guess in docs as **[ASSUMPTION]** so it can be answered later.
+- Mark any guess as `[ASSUMPTION]` or `[VERIFY]` in docs and link it to `docs/DECISIONS.md`.
+- WorkBuddy does not hold production credentials and does not run live migrations.
 
 ## Who to ask
 
-OH owns product decisions. The editorial voice is in the style guide draft shared in the ODI project.
+OH owns product decisions and Supabase Dashboard operations, and reviews the finished product after the POC. Perplexity handles task breakdown, PR review, coordination and risk control. The editorial voice is in the ODI style guide draft.

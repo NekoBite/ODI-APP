@@ -1,6 +1,8 @@
 # ODI Product & Monetization Spec
 
-Status: draft v0.1 (2026-12-04). Items marked **[ASSUMPTION]** are guesses awaiting the owner's answers. Items marked **[VERIFY]** are fee or policy facts that must be re-checked against the official store pages before launch, because the rules change often.
+Status: **historical planning draft v0.1 (2026-12-04) — superseded where it conflicts with [docs/DECISIONS.md](DECISIONS.md)**. Retained for background only; do not use it as the current source of scope. Items marked **[ASSUMPTION]** were guesses awaiting the owner's answers. Items marked **[VERIFY]** are fee or policy facts that must be re-checked against the official store pages before launch, because the rules change often.
+
+> Current plan: global Thai + Chinese + English POC, three independent editorial tracks, under-18 purchase block, simulated coins and no real IAP. See D-001, D-002, D-006 and D-007 in `docs/DECISIONS.md`.
 
 ## 1. Product in one line
 
@@ -8,15 +10,15 @@ ODI is a native iOS and Android news app for very online young readers: a short-
 
 ## 2. Open questions (assumptions made)
 
-| Question             | Assumption used in this spec                                                   | Why it matters                                                             |
-| -------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
-| Age range            | **[ASSUMPTION]** 16 to 24. Under-16 is excluded from payments.                 | Drives child-safety law (COPPA, GDPR-K), payment rules and spending power. |
-| Country and language | **[ASSUMPTION]** US launch, English.                                           | Drives store fee programs, tax and payout setup.                           |
-| Tone                 | **[ASSUMPTION]** Chaotic and meme-heavy in voice, but facts are never altered. | See the editorial style guide (draft, linked in the project).              |
+| Question             | Assumption used in this spec                                                   | Status                                                                                       | Why it matters                                                             |
+| -------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Age range            | **[ASSUMPTION]** 16 to 24. Under-16 is excluded from payments.                 | **SUPERSEDED** by D-006: under-18 has no purchase entry in the POC; no fixed age band locked | Drives child-safety law (COPPA, GDPR-K), payment rules and spending power. |
+| Country and language | **[ASSUMPTION]** US launch, English.                                           | **SUPERSEDED** by D-001: Thai + Chinese + English, global launch                             | Drives store fee programs, tax and payout setup.                           |
+| Tone                 | **[ASSUMPTION]** Chaotic and meme-heavy in voice, but facts are never altered. | Partly retained; see D-003 for the mandatory plain-facts version                             | See the editorial style guide (draft, linked in the project).              |
 
 ## 3. Recommended revenue model
 
-Ranked by expected contribution once the app has real traffic. Percentages are **[ASSUMPTION]** planning targets, not forecasts.
+Ranked by expected contribution once the app has real traffic. Percentages are **[ASSUMPTION]** planning targets, not forecasts. **Post-POC only**: D-006 excludes real IAP and D-007 puts monetization after the feed POC.
 
 1. **Live gifts and tips (about 40% of revenue).** Viewers buy a coin pack, then spend coins on animated gifts during a live broadcast. This is the highest-margin behavior in this audience, since live gifting is well established on TikTok LIVE and similar apps. Coins are bought through Apple and Google in-app purchase, which is the compliant path on both stores. Expect the stores to take 15% to 30% **[VERIFY]**, so price coins with that in mind.
 2. **Subscription, "ODI+" (about 30%).** Ad-free feed, early access to live shows, a badge in live chat, and a monthly coin allowance. Target price 3 to 5 USD per month **[ASSUMPTION]**. Subscriptions give predictable income and are 15% store fee after year one on both stores **[VERIFY]**.
@@ -52,14 +54,16 @@ Why not ads first: ad income per user is small until the audience is large, whil
 ### C. Accounts and payments
 
 - Sign in with Apple and Google, plus email.
-- Age gate at signup. Block purchases for under 18 accounts without a spending cap **[ASSUMPTION]**.
-- Wallet ledger for coins, with purchase receipts verified server-side.
+- Age gate at signup. Block purchases for under 18 accounts without a spending cap. **Rule decided by D-006** for the POC; the original `[ASSUMPTION]` marker is removed.
+- Wallet ledger for coins, with purchase receipts verified server-side. **Post-POC**; the POC keeps only the data-model interface (D-006).
 
 ### Later
 
 ODI+ subscription, sponsor tooling, guest streamers and payouts, clips, personalization.
 
 ## 5. Suggested technical approach (decision for the engineers)
+
+**Decided by D-004:** React Native + Expo + TypeScript, Supabase, Supabase-table CMS, simulated POC coins. The alternatives below are retained as historical evaluation.
 
 - **App:** React Native with Expo, or Flutter. Either gives one codebase for iOS and Android. If the team wants maximum live-video quality, go fully native (Swift and Kotlin) at 2x the work. Recommendation: React Native **[ASSUMPTION]**.
 - **Live video:** a managed service such as LiveKit, Agora or Mux. Do not build streaming infrastructure.

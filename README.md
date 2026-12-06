@@ -1,38 +1,56 @@
 # ODI
 
-News for the extremely online. ODI is a native iOS and Android app that pairs a scrolling, meme-fluent news feed with live news broadcasts that viewers can support with gifts and donations.
+News for the extremely online. ODI is a native iOS and Android app that pairs a scrolling, meme-fluent news feed with live news broadcasts.
 
-> Status: planning. No app code yet. See [docs/SPEC.md](docs/SPEC.md) for the full spec and [passdown.md](passdown.md) for the starting task list.
+> **Status: POC in development.** The app scaffold, CI, Supabase backend skeleton, three-language foundation and a feed prototype on mock data are merged. The live room, editorial CMS, persisted interactions and accounts are not finished. The POC uses **simulated coins only**; there is no real IAP. See [docs/DECISIONS.md](docs/DECISIONS.md) for the authoritative scope and [passdown.md](passdown.md) for the task list.
 
-## What it does
+## Current milestone
 
-- **News feed.** Short vertical cards with a headline, a quick meme-voice summary, and a link to the source. Every card has a "plain version" so readers can see the straight facts.
-- **Live broadcasts.** Watch ODI hosts cover news live, chat, and send gifts bought with in-app coins.
-- **ODI+ (later).** Ad-free reading, a live chat badge and a monthly coin allowance.
+A three-language news-feed POC (Thai, Chinese, English). The goal is to validate whether ODI can produce and review three independent editorial tracks and whether readers engage with meme-version plus plain-facts cards. Live interaction and simulated gifts are phase two. Monetization is post-POC.
 
-## How ODI makes money
+## What is built
 
-1. Live gifts and tips, sold as coin packs through Apple and Google in-app purchase.
-2. ODI+ subscription.
-3. Clearly labeled sponsored cards and live sponsor reads.
-4. A light layer of ads on the free tier.
+- **App scaffold.** Expo + React Native + TypeScript, one codebase for iOS and Android, tabs and theme foundation (PR #2).
+- **CI.** ESLint, Prettier, TypeScript strict and Jest run on each PR (PR #3).
+- **Backend skeleton.** Supabase health checks, environment template, Cron keep-alive migration and an English runbook for OH (PR #4, PR #5). Migrations exist in the repo; they are **not** applied to a live Supabase project by WorkBuddy.
+- **Feed prototype.** Vertical paging cards, pull-to-refresh and loading/error states, save/share/react and plain-version toggle, topic filter — currently on mock data and in-memory actions (PR #6).
+- **Three-language foundation.** `en` / `zh` / `th` locales and a terminology guide. Thai copy is marked as awaiting native-speaker review.
 
-Details, fee rules and assumptions are in [docs/SPEC.md](docs/SPEC.md).
+## Product rules that are already decided
 
-## Assumptions to confirm
+- Thai, Chinese and English are **three independently edited content sets**, not translations of one English source. AI translations are supplementary and labelled.
+- Every card has a meme version and a plain-facts version. Facts, source, time, numbers and quotes must not change between them.
+- Users under 18 are not shown a purchase entry. In the POC there is nothing real to purchase.
+- No real IAP, subscription, store account or live-video vendor commitment is part of the POC.
 
-Target age (assumed 16 to 24), country and language (assumed US, English), and tone (assumed chaotic voice, accurate facts) are not confirmed yet. They are marked as assumptions in the spec.
+Full list with sources and status: [docs/DECISIONS.md](docs/DECISIONS.md). Historical planning assumptions that conflict with it are marked superseded in [docs/SPEC.md](docs/SPEC.md).
 
-## Planned stack
+## Stack
 
-React Native (Expo) app, managed live-video provider (LiveKit, Agora or Mux), Supabase backend, RevenueCat for purchases. These are recommendations, not final decisions.
+| Layer     | Choice                                          |
+| --------- | ----------------------------------------------- |
+| App       | React Native + Expo + TypeScript                |
+| Backend   | Supabase (Postgres, Auth, Storage, Realtime)    |
+| CMS       | Supabase tables plus a simple in-repo web admin |
+| Live      | Pre-recorded / Live Room placeholder in POC     |
+| Payments  | Simulated coins in POC; no real IAP             |
+| Analytics | TBD (PostHog or Amplitude)                      |
 
 ## Repo layout
 
 ```
-README.md        this file
-passdown.md      handoff and task list for collaborators
-docs/SPEC.md     product and monetization spec
+README.md                       this file
+passdown.md                     handoff and task list
+docs/DECISIONS.md               authoritative product and scope decisions
+docs/SPEC.md                    historical planning draft (superseded where conflicting)
+docs/i18n.md                    three-language terminology and content constraints
+docs/HEIDI-SUPABASE-HANDOFF.md  English Supabase operations checklist for OH
+docs/BOARD-PLAN.md              applied board status / priority / size fields
+app/                            Expo Router screens
+components/, lib/, locales/      UI, feed logic and translations
+backend/supabase/migrations/    SQL migrations, not applied by WorkBuddy
 ```
 
-App code will be added under `app/` and backend code under `backend/` once the stack is confirmed.
+## Working rules
+
+Work on a branch and open a pull request; do not push to `main`. Perplexity reviews pull requests; OH reviews the finished product after the POC is complete. All OH-facing material is in English. Never commit secrets. Store fee and policy facts are `[VERIFY]` until re-checked against official store pages before any real payment implementation.
