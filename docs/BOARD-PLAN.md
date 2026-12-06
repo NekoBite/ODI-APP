@@ -1,10 +1,10 @@
 # ODI · Board field plan
 
-**Status:** proposed 2026-12-06. Owner confirmation required for P0 selection (open question 8 in `docs/DECISIONS.md`).
+**Status:** applied to the live board on 2026-12-06. P0 selection still needs OH confirmation (open question 8 in `docs/DECISIONS.md`).
 
-The GitHub project board `NekoBite #3` has 14 open items with empty `Status`, `Priority`, `Size`, `Estimate` and date fields. This table is the deterministic field plan derived from D-001 to D-009. It is kept in the repo so the values survive even when project-board write access is unavailable.
+The GitHub project board `NekoBite #3` had 14 open items with empty `Status`, `Priority`, `Size`, `Estimate` and date fields. This table is the deterministic field plan derived from D-001 to D-009. All 42 `Status` / `Priority` / `Size` values were written back through the GitHub API and verified by reading the board again.
 
-**Write limitation.** This change set contains documentation only. The available GitHub connector token has no `read:project` scope and no project write scope. Applying these values to the live board requires a credential with project write access; until then this file is the authoritative field plan.
+`Estimate` and date fields remain empty: no numeric estimates or dates were decided. `TBD` is recorded here rather than invented in a date field.
 
 ## Field values
 
